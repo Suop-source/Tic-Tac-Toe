@@ -77,6 +77,48 @@ function findWinningMove(player) {
 }
 
 /**
+ * Blocking function that if no winning move is found it will try to block the user from winning
+ * 
+ * @param player - player it wants to block
+ */
+function blockWin(player) {
+    // Loops through all patterns
+    for (const pattern of winPatterns) {
+
+        const [a, b, c] = pattern;
+
+        // [player, player, empty]
+        if (
+            board[a] == player &&
+            board[b] == player &&
+            board[c] == 0
+        ) {
+            return c;
+        }
+
+        // [player, empty, player]
+        if (
+            board[a] == player &&
+            board[b] == 0 &&
+            board[c] == player
+        ) {
+            return b;
+        }
+
+        // [empty, player, player]
+        if (
+            board[a] == 0 &&
+            board[b] == player &&
+            board[c] == player
+        ) {
+            return a;
+        }
+    }
+
+    return -1;
+}
+
+/**
  * Bot function that checks if it can win, else it will make a random move
  * Bot level is around medium
  */
@@ -89,9 +131,14 @@ function bot(){
             // Do until a random empty cell is found
             turn = Math.floor(Math.random() * 5) * 2; // 0, 2, 4, 6, 8
             botStart = true;
-        } else 
-            turn = Math.floor(Math.random() * 9); // Random number between 0 and 8
+        } else{ 
+                turn = blockWin(player1);
+                if(turn == -1){
+                    turn = Math.floor(Math.random() * 9); // random value from 0-9 for a free box
+                }
+            }
         } while (board[turn] != 0);
+        
     }
 
     // Mark the cell with the bot's move
