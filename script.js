@@ -38,6 +38,8 @@ function checkDraw(){
 
 /**
  * For the bot to find winning patterns. Could possibly make a blocking function as well.
+ * 
+ * @param player - which player value it should look for to find the winning pattern
  */
 function findWinningMove(player) {
     // Loops through all patterns
