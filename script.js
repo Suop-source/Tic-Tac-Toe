@@ -268,3 +268,9 @@ cell.forEach((c) => {
 });
 // add event listener to reset button
 document.getElementById("reset").addEventListener("click", reset);
+
+// just a listener for when the modes changes so it resets. More user friendly
+mode.addEventListener("change", ()=>{
+    reset();
+    console.log("Mode is switched so reset board");
+});
