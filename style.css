@@ -16,9 +16,11 @@
     border-bottom: 3px solid #444;
 }
 
-body{
+body {
     background-color: azure;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 #player-select{
